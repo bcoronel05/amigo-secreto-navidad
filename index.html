@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Amigo secreto">
+<title>Amigo secreto - Navidad</title>
+<style>
+:root{
+  --paper:#f4ead7;
+  --card:#fbf5e6;
+  --ink:#2a1d14;
+  --ink2:#6a5646;
+  --wine:#7a1f2b;
+  --wine2:#5f1520;
+  --pine:#2f4a3a;
+  --gold:#a8832d;
+  --goldl:#d9b45a;
+  --line:#cdb98e;
+  --serif:"Playfair Display","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Avenir Next","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper)}
+html,body{margin:0;position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-user-select:none;user-select:none}
+.screen{display:none;position:absolute;top:0;right:0;bottom:0;left:0;width:100%;max-width:1240px;margin:0 auto;overflow-y:auto;overscroll-behavior:none;padding:max(16px,env(safe-area-inset-top)) 34px max(12px,env(safe-area-inset-bottom))}
+.screen.on{display:flex;flex-direction:column}
+
+.head{text-align:center;margin:0 0 12px}
+.kicker{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 4px}
+h1{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1.05;margin:0;color:var(--wine);letter-spacing:.01em}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px auto 6px;max-width:380px}
+.orn i{flex:1;height:1px;background:var(--gold)}
+.orn b{width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.sub{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink2);margin:0}
+
+.rules{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:10px}
+.rules li{position:relative;background:var(--card);border:1px solid var(--gold);padding:12px 16px 12px 70px;font-size:17px;line-height:1.36;border-radius:3px;outline:1px solid var(--line);outline-offset:-7px}
+.rules .n{position:absolute;left:16px;top:12px;width:40px;height:40px;border:1.5px solid var(--wine);border-radius:50%;color:var(--wine);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:21px;font-weight:700;background:var(--paper)}
+.rules b{font-family:var(--serif);font-weight:700;color:var(--pine);font-size:19px}
+
+.btn{font:inherit;font-family:var(--serif);font-size:21px;font-weight:700;padding:12px 28px;border-radius:3px;border:1.5px solid var(--wine);background:transparent;color:var(--wine);cursor:pointer;letter-spacing:.02em}
+.btn.p{background:var(--wine);color:var(--paper)}
+.btn.p:active{background:var(--wine2)}
+.btn.s{font-family:var(--sans);font-size:16px;font-weight:600;padding:10px 16px;border-color:var(--pine);color:var(--pine)}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.center{justify-content:center}
+#s-rules .row{position:sticky;bottom:0;background:var(--paper);padding:8px 0 4px;margin-top:auto}
+#s-app.on{overflow:hidden}
+.sp{flex:1}
+
+#banner{background:var(--card);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:-7px;border-radius:3px;padding:8px 20px;margin:0 0 4px;min-height:74px;text-align:center}
+#b1{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--wine);line-height:1.15}
+#b2{font-size:16px;color:var(--ink2);margin-top:2px}
+#wrap{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:0}
+svg{width:100%;height:100%;max-height:none}
+svg text{font-family:var(--serif)}
+#legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--ink2);margin:0 0 6px;min-height:18px}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+</style>
+</head>
+<body>
+
+<div class="screen on" id="s-rules">
+  <div class="head">
+    <p class="kicker">Intercambio de Navidad</p>
+    <h1>Amigo secreto</h1>
+    <div class="orn"><i></i><b></b><i></i></div>
+    <p class="sub">Antes de empezar, las reglas de la casa</p>
+  </div>
+  <ol class="rules">
+    <li><span class="n">1</span><span><b>Sin descripciones ni pistas.</b> Nadie cuenta cómo es su amigo secreto ni da adivinanzas. El misterio se resuelve al decir su nombre o apodo, o al entregar el regalo.</span></li>
+    <li><span class="n">2</span><span><b>La ruleta decide quién empieza.</b> Gira entre todos y elige a una sola persona al azar.</span></li>
+    <li><span class="n">3</span><span><b>Entrega en cadena.</b> Quien tiene el turno le da su regalo a su amigo secreto. Esa persona lo abre y pasa a ser la siguiente en entregar.</span></li>
+    <li><span class="n">4</span><span><b>Si el regalo llega a alguien que ya entregó, vuelve la ruleta.</b> Cuando alguien le entrega a una persona que ya entregó el suyo, la ruleta gira de nuevo solo entre quienes todavía quedan por entregar.</span></li>
+    <li><span class="n">5</span><span><b>Termina cuando todos hayan entregado.</b> Así nadie se queda sin dar ni sin recibir.</span></li>
+    <li><span class="n">6</span><span><b>Quien maneja la pantalla</b> toca en el círculo el nombre de quien recibió el regalo. Si se equivoca, hay un botón para deshacer.</span></li>
+  </ol>
+  <div class="row center">
+    <button class="btn p" id="go">Entendido, empezar</button>
+    <button class="btn s" id="goDemo">Probar en modo demo</button>
+  </div>
+</div>
+
+<div class="screen" id="s-app">
+  <div id="banner"><div id="b1"></div><div id="b2"></div></div>
+  <div id="wrap"><svg id="svg" viewBox="0 0 680 480" role="img" aria-label="Círculo de participantes"></svg></div>
+  <div id="legend"></div>
+  <div class="row">
+    <button class="btn p" id="bStart">Girar ruleta</button>
+    <button class="btn" id="bNext" style="display:none">Siguiente entrega</button>
+    <span class="sp"></span>
+    <button class="btn s" id="bUndo">Deshacer</button>
+    <button class="btn s" id="bRules">Ver reglas</button>
+    <button class="btn s" id="bReset">Reiniciar</button>
+  </div>
+</div>
+
+<script>
+var N=['Benjamín','Luis','Andrea','M. Emilia','Lourdes','Male','M. Estela','Diego Andrés','Juan Martín','Juan','José Ignacio','Kery','Chocha','Billy','Felipe'];
+var EX=[[1,2,3,4],[0,2,3],[0,1,3,7],[0,1,2,13],[5,6,7,10],[4,6,7],[4,5,7,8],[1,4,5,6],[0,4,5,6,7],[8,10,11,12],[5,8,9,11],[3,8,9,10],[6,13,14],[11,12,14],[2,12,13]];
+var COL=['#7a1f2b','#2f4a3a','#8a6a1f','#5b3a29','#4a6b52','#9c4a3a','#3d4a63'];
+var n=N.length,cx=340,cy=240,R=172;
+var pos=N.map(function(_,i){var a=-Math.PI/2+i*2*Math.PI/n;return{x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),c:Math.cos(a)}});
+var S,hist=[],busy=false,KEY='amigo-secreto-v2';
+
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function makeDraw(){
+  var as=[],used=[];for(var i=0;i<n;i++){as.push(-1);used.push(false)}
+  function bt(i){
+    if(i===n)return true;
+    var c=shuffle(N.map(function(_,k){return k}));
+    for(var q=0;q<c.length;q++){var j=c[q];
+      if(j===i||used[j]||EX[i].indexOf(j)>-1)continue;
+      as[i]=j;used[j]=true;if(bt(i+1))return true;used[j]=false;as[i]=-1}
+    return false}
+  bt(0);return as}
+function fresh(mode){
+  var z=function(v){return N.map(function(){return v})};
+  return{mode:mode,assign:mode==='demo'?makeDraw():null,given:z(false),recv:z(false),nc:z(-1),edges:[],cur:-1,start:-1,cyc:-1,phase:'idle',hl:-1,lens:[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,hist:hist}))}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.S&&d.S.phase!=='idle'){S=d.S;hist=d.hist||[];if(S.phase==='spin'){S.phase='await'}return true}}catch(e){}return false}
+function pending(){return N.map(function(_,i){return i}).filter(function(i){return !S.given[i]})}
+
+function spin(){
+  S.phase='spin';render();busy=true;
+  var p=pending(),t=0;
+  var iv=setInterval(function(){
+    S.hl=p[Math.floor(Math.random()*p.length)];render();t+=100;
+    if(t>2000){clearInterval(iv);busy=false;
+      var pick=p[Math.floor(Math.random()*p.length)];
+      S.hl=-1;S.cur=pick;S.start=pick;S.cyc++;S.lens.push(0);S.phase='await';save();render()}
+  },100)}
+function give(r){
+  hist.push(JSON.stringify(S));
+  var g=S.cur;
+  S.edges.push({f:g,t:r,c:S.cyc});S.given[g]=true;S.nc[g]=S.cyc;S.recv[r]=true;S.lens[S.cyc]++;
+  if(S.given[r]){
+    if(pending().length===0){S.phase='done';S.cur=-1;save();render()}
+    else{save();spin()}
+  }else{S.cur=r;save();render()}}
+function undo(){
+  if(busy||!hist.length)return;
+  S=JSON.parse(hist.pop());S.phase='await';S.hl=-1;save();render()}
+
+var $=function(id){return document.getElementById(id)};
+function say(a,b){$('b1').textContent=a;$('b2').textContent=b||''}
+var NS='http://www.w3.org/2000/svg';
+function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||$('svg')).appendChild(e);return e}
+
+function render(){
+  var svg=$('svg');while(svg.firstChild)svg.removeChild(svg.firstChild);
+  mk('circle',{cx:cx,cy:cy,r:R-46,fill:'none',stroke:'#cdb98e','stroke-width':1,'stroke-dasharray':'2 6'});
+  S.edges.forEach(function(e){
+    var a=pos[e.f],b=pos[e.t],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;
+    var sx=a.x+ux*27,sy=a.y+uy*27,ex=b.x-ux*29,ey=b.y-uy*29;
+    var qx=(sx+ex)/2*0.8+cx*0.2,qy=(sy+ey)/2*0.8+cy*0.2,col=COL[e.c%COL.length];
+    mk('path',{d:'M'+sx+' '+sy+' Q'+qx+' '+qy+' '+ex+' '+ey,fill:'none',stroke:col,'stroke-width':2.5});
+    var tx=ex-qx,ty=ey-qy,tl=Math.hypot(tx,ty);tx/=tl;ty/=tl;var px=-ty,py=tx;
+    mk('path',{d:'M'+ex+' '+ey+' L'+(ex-tx*12+px*6)+' '+(ey-ty*12+py*6)+' L'+(ex-tx*12-px*6)+' '+(ey-ty*12-py*6)+'Z',fill:col})});
+  N.forEach(function(nm,i){
+    var p=pos[i],isCur=S.cur===i&&S.phase==='await',isHl=S.hl===i,given=S.given[i];
+    var g=mk('g',{style:'cursor:pointer'});
+    if(isCur)mk('circle',{cx:p.x,cy:p.y,r:33,fill:'none',stroke:'#a8832d','stroke-width':2},g);
+    mk('circle',{cx:p.x,cy:p.y,r:26,fill:given?COL[S.nc[i]%COL.length]:(isHl?'#d9b45a':'#fbf5e6'),stroke:isCur?'#7a1f2b':(given?COL[S.nc[i]%COL.length]:'#a8832d'),'stroke-width':isCur?4:1.5},g);
+    var ini=nm.split(' ').map(function(w){return w[0]}).join('').slice(0,2);
+    var tt=mk('text',{x:p.x,y:p.y,'text-anchor':'middle','dominant-baseline':'central','font-size':16,'font-weight':700,fill:given?'#fbf5e6':(isHl?'#2a1d14':'#2f4a3a')},g);tt.textContent=ini;
+    var right=p.c>0.2,left=p.c<-0.2;
+    var off=isCur?40:34;
+    var lx=p.x+(right?off:left?-off:0),ly=p.y+(Math.abs(p.c)<=0.2?(p.y<cy?-44:46):0);
+    var lb=mk('text',{x:lx,y:ly,'text-anchor':right?'start':left?'end':'middle','dominant-baseline':'central','font-size':isCur?18:16,'font-weight':isCur?700:400,fill:isCur?'#7a1f2b':'#2a1d14'},g);lb.textContent=nm;
+    g.addEventListener('click',function(){tap(i)})});
+  var done=S.given.filter(Boolean).length;
+  var c1=mk('text',{x:cx,y:cy-8,'text-anchor':'middle','font-size':44,'font-weight':700,fill:'#7a1f2b'});c1.textContent=done+' / '+n;
+  var c2=mk('text',{x:cx,y:cy+24,'text-anchor':'middle','font-size':17,'font-style':'italic',fill:'#6a5646'});c2.textContent=S.cyc>=0?('ciclo '+(S.cyc+1)):'sin empezar';
+  var lg=$('legend');lg.innerHTML='';
+  for(var k=0;k<=S.cyc;k++){var s=document.createElement('span');var d=document.createElement('span');d.className='dot';d.style.background=COL[k%COL.length];s.appendChild(d);s.appendChild(document.createTextNode('Ciclo '+(k+1)+': '+S.lens[k]+' regalos'));lg.appendChild(s)}
+  $('bStart').style.display=S.phase==='idle'?'':'none';
+  $('bNext').style.display=(S.mode==='demo'&&S.phase==='await')?'':'none';
+  if(S.phase==='idle')say('Listos para empezar','Toca "Girar ruleta" para elegir quién entrega primero.');
+  else if(S.phase==='spin')say('Girando la ruleta...','Solo participan quienes todavía no han entregado.');
+  else if(S.phase==='await'){
+    say('Entrega ahora: '+N[S.cur],S.mode==='demo'?'Toca "Siguiente entrega" para ver a quién le toca.':'Cuando entregue, toca en el círculo a quien recibe el regalo.')}
+  else say('Terminamos: '+n+' regalos entregados','Se formaron '+S.lens.length+' ciclos ('+S.lens.join(' + ')+' personas). Feliz Navidad.')}
+
+function tap(i){
+  if(S.mode!=='real'||S.phase!=='await'||busy)return;
+  if(i===S.cur){say('Entrega ahora: '+N[S.cur],'Esa persona es quien entrega. Toca a quien recibe.');return}
+  if(S.recv[i]){say('Entrega ahora: '+N[S.cur],N[i]+' ya recibió su regalo. Toca a otra persona.');return}
+  give(i)}
+
+function show(id){['s-rules','s-app'].forEach(function(x){$(x).classList.toggle('on',x===id)})}
+function begin(mode){
+  try{localStorage.removeItem(KEY)}catch(e){}
+  S=fresh(mode);hist=[];show('s-app');render()}
+
+$('go').onclick=function(){
+  if(S&&S.phase!=='idle'&&S.mode==='real'){show('s-app');render()}else begin('real')};
+$('goDemo').onclick=function(){begin('demo')};
+$('bStart').onclick=function(){if(S.phase==='idle'&&!busy)spin()};
+$('bNext').onclick=function(){if(S.mode==='demo'&&S.phase==='await'&&!busy)give(S.assign[S.cur])};
+$('bUndo').onclick=undo;
+$('bRules').onclick=function(){show('s-rules')};
+var rt=null;
+$('bReset').onclick=function(){
+  var b=$('bReset');
+  if(rt){clearTimeout(rt);rt=null;b.textContent='Reiniciar';begin(S.mode);return}
+  b.textContent='¿Seguro? Toca otra vez';
+  rt=setTimeout(function(){rt=null;b.textContent='Reiniciar'},3500)};
+
+try{localStorage.removeItem(KEY)}catch(e){}
+</script>
+</body>
+</html>
