@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grupos">
+<title>Tres grupos - Navidad</title>
+<meta name="claude:search" content="Herramienta para repartir al azar a quince personas en tres grupos de cinco. Un botón sortea y los nombres van cayendo uno por uno en cada grupo, con opción de saltar la animación o volver a sortear. Diseño de papelería navideña en crema, vino y verde pino.">
+<style>
+:root{
+  --paper:#f4ead7;--card:#fbf5e6;--ink:#2a1d14;--ink2:#6a5646;
+  --wine:#7a1f2b;--wine2:#5f1520;--pine:#2f4a3a;--gold:#a8832d;--line:#cdb98e;
+  --serif:"Playfair Display","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Avenir Next","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper);color-scheme:light}
+html,body{margin:0;position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-user-select:none;user-select:none}
+.app{position:absolute;top:0;right:0;bottom:0;left:0;max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:max(14px,env(safe-area-inset-top)) 28px max(12px,env(safe-area-inset-bottom))}
+.head{text-align:center}
+.kicker{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 2px}
+h1{font-family:var(--serif);font-weight:700;font-size:36px;line-height:1.05;margin:0;color:var(--wine)}
+#banner{background:var(--card);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:-7px;border-radius:3px;padding:8px 20px;min-height:84px;text-align:center}
+#b1{font-family:var(--serif);font-size:32px;font-weight:700;color:var(--wine);line-height:1.15}
+#b2{font-size:16px;color:var(--ink2);margin-top:2px}
+#grid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g{display:flex;flex-direction:column;min-height:0;background:var(--card);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:-6px;border-radius:3px;overflow:hidden}
+.gh{color:var(--paper);padding:8px 14px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-weight:700;font-size:24px}
+.gh small{font-family:var(--sans);font-size:15px;font-weight:600;opacity:.85}
+.gl{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:12px 14px}
+.s{flex:1;min-height:0;display:flex;align-items:center;gap:10px;padding:0 12px;border:1.5px dashed var(--line);border-radius:3px;font-family:var(--serif);font-size:clamp(17px,2.5vw,27px);font-weight:700;color:var(--ink);overflow:hidden}
+.s.f{border:1px solid var(--line);background:var(--paper)}
+.s.pop{animation:pop .45s ease-out}
+.s i{flex:0 0 12px;height:12px;border-radius:50%}
+.s span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.05);opacity:1}100%{transform:scale(1)}}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;min-height:56px}
+.btn{font:inherit;font-family:var(--serif);font-size:21px;font-weight:700;padding:12px 30px;border-radius:3px;border:1.5px solid var(--wine);background:transparent;color:var(--wine);cursor:pointer;letter-spacing:.02em}
+.btn.p{background:var(--wine);color:var(--paper)}
+.btn.p:active{background:var(--wine2)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="head">
+    <p class="kicker">Intercambio de Navidad</p>
+    <h1>Tres grupos de cinco</h1>
+  </div>
+  <div id="banner"><div id="b1"></div><div id="b2"></div></div>
+  <div id="grid"></div>
+  <div class="row">
+    <button class="btn p" id="bStart">Sortear grupos</button>
+    <button class="btn" id="bSkip" style="display:none">Saltar animación</button>
+    <button class="btn" id="bAgain" style="display:none">Volver a sortear</button>
+  </div>
+</div>
+<script>
+var NAMES=['Benjamín Coronel','Andrea Oquendo','Billy Vilac','Chocha Coronel','Diego Andrés Corral','Felipe Vilac','José Ignacio Vasquez','Juan Martín Vasquez','Juan Vasquez','Kery Coronel','Lourdes Coronel','Luis Coronel','Male Arias','María Emilia Coronel','María Estela Corral'];
+var COL=['#7a1f2b','#2f4a3a','#8a6a1f'];
+var PER=NAMES.length/3;
+var G,order,idx,tmr,iv,busy=false,rt=null,last='';
+var $=function(id){return document.getElementById(id)};
+
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function say(a,b){$('b1').textContent=a;$('b2').textContent=b||''}
+
+function render(){
+  var grid=$('grid');grid.innerHTML='';
+  for(var g=0;g<3;g++){
+    var card=document.createElement('div');card.className='g';
+    var h=document.createElement('div');h.className='gh';h.style.background=COL[g];
+    var t=document.createElement('span');t.textContent='Grupo '+(g+1);
+    var c=document.createElement('small');c.textContent=G[g].length+' / '+PER;
+    h.appendChild(t);h.appendChild(c);card.appendChild(h);
+    var l=document.createElement('div');l.className='gl';
+    for(var k=0;k<PER;k++){
+      var s=document.createElement('div');s.className='s';
+      if(k<G[g].length){
+        s.className+=' f';
+        var d=document.createElement('i');d.style.background=COL[g];
+        var n=document.createElement('span');n.textContent=G[g][k];
+        s.appendChild(d);s.appendChild(n);
+        if(G[g][k]===last&&k===G[g].length-1)s.className+=' pop';
+      }
+      l.appendChild(s);
+    }
+    card.appendChild(l);grid.appendChild(card);
+  }
+}
+
+function buttons(){
+  $('bStart').style.display=(!busy&&idx===0)?'':'none';
+  $('bSkip').style.display=busy?'':'none';
+  $('bAgain').style.display=(!busy&&idx>0)?'':'none';
+  $('bAgain').textContent='Volver a sortear';
+}
+function place(){var nm=order[idx];G[idx%3].push(nm);last=nm;idx++}
+function finish(){busy=false;last='';render();say('Grupos listos','Cinco personas en cada grupo.');buttons()}
+
+function step(){
+  if(idx>=NAMES.length){finish();return}
+  var pool=order.slice(idx);
+  iv=setInterval(function(){say(pool[Math.floor(Math.random()*pool.length)],'Sorteando...')},70);
+  tmr=setTimeout(function(){
+    clearInterval(iv);
+    var g=idx%3,nm=order[idx];
+    place();render();
+    say(nm,'va al Grupo '+(g+1));
+    tmr=setTimeout(step,650);
+  },650);
+}
+function start(){
+  if(busy)return;
+  order=shuffle(NAMES.slice());G=[[],[],[]];idx=0;last='';busy=true;
+  render();buttons();step();
+}
+function skip(){
+  if(!busy)return;
+  clearInterval(iv);clearTimeout(tmr);
+  while(idx<NAMES.length)place();
+  finish();
+}
+function again(){
+  var b=$('bAgain');
+  if(rt){clearTimeout(rt);rt=null;start();return}
+  b.textContent='¿Seguro? Toca otra vez';
+  rt=setTimeout(function(){rt=null;b.textContent='Volver a sortear'},3500);
+}
+
+G=[[],[],[]];idx=0;
+$('bStart').onclick=start;
+$('bSkip').onclick=skip;
+$('bAgain').onclick=again;
+render();buttons();
+say('Listos para sortear','Toca "Sortear grupos" y los nombres irán cayendo uno por uno.');
+</script>
+</body>
+</html>
